@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Search Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="mainBody">
+
+<div class="header" id="navbar">
+  <div class="logo" onclick="location.reload()">MyGoogle Search Engine</div>
+  <div class="toggle" onclick="toggleDark()">🌓 Change Theme</div>
+</div>
+
+<div id="searchArea" class="search-container">
+  <div class="search-wrapper">
+    <input id="searchInput"
+           class="searchBox"
+           placeholder="Ask anything or search the web..."
+           oninput="debouncedSuggest()"
+           onkeydown="if(event.key==='Enter') startSearch()"
+           autocomplete="off"/>
+
+    <div id="suggestions"></div>
+  </div>
+</div>
+
+<div id="resultsSection" class="hidden">
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('all', this)">All Results</div>
+    <div class="tab" onclick="switchTab('images', this)">Images</div>
+    <div class="tab" onclick="switchTab('ai', this)">AI Insights</div>
+  </div>
+
+  <div id="content" class="results"></div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
